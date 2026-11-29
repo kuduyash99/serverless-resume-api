@@ -1,0 +1,44 @@
+{
+  "profile": {
+    "name": "Yash Kudu",
+    "title": "Cloud Developer",
+    "email": "kuduyash99@gmail.com",
+    "location": "Virar, Maharashtra, India",
+    "summary": "Computer science student focused on cloud-native development, building serverless applications and automating infrastructure on AWS."
+  },
+  "experience": [
+    {
+      "company": "CloudNest Technologies",
+      "role": "Cloud Engineering Intern",
+      "start_date": "2025-06",
+      "end_date": "2025-08",
+      "description": "Built serverless APIs with AWS Lambda and API Gateway, and automated deployments using AWS SAM and CloudFormation."
+    },
+    {
+      "company": "Pixelforge Studio",
+      "role": "Junior Backend Developer (Intern)",
+      "start_date": "2024-12",
+      "end_date": "2025-02",
+      "description": "Developed REST endpoints in Python and modelled application data in DynamoDB."
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Mumbai",
+      "degree": "BSc Computer Science",
+      "start_year": 2023,
+      "end_year": 2026
+    },
+    {
+      "institution": "Maharashtra State Board",
+      "degree": "Higher Secondary Certificate (Science)",
+      "start_year": 2021,
+      "end_year": 2023
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "items": ["Python", "JavaScript", "SQL"] },
+    { "category": "Cloud", "items": ["AWS Lambda", "DynamoDB", "API Gateway", "CloudFormation", "AWS SAM"] },
+    { "category": "Tools", "items": ["Git", "GitHub", "Linux", "Postman"] }
+  ]
+}

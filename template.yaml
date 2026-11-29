@@ -1,0 +1,112 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Serverless Resume API
+
+Globals:
+  Function:
+    Runtime: python3.12
+    CodeUri: src/
+    Timeout: 10
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref ResumeTable
+
+Resources:
+  ResumeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: section
+          AttributeType: S
+        - AttributeName: item_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: section
+          KeyType: HASH
+        - AttributeName: item_id
+          KeyType: RANGE
+
+  ResumeApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      Auth:
+        ApiKeyRequired: true
+        UsagePlan:
+          CreateUsagePlan: PER_API
+          UsagePlanName: ResumeApiUsagePlan
+          Throttle:
+            RateLimit: 5
+            BurstLimit: 10
+          Quota:
+            Limit: 1000
+            Period: DAY
+
+  GetProfileFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.get_profile
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResumeTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /profile
+            Method: get
+
+  GetExperienceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.get_experience
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResumeTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /experience
+            Method: get
+
+  GetEducationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.get_education
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResumeTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /education
+            Method: get
+
+  GetSkillsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.get_skills
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ResumeTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            RestApiId: !Ref ResumeApi
+            Path: /skills
+            Method: get
+
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${ResumeApi}.execute-api.${AWS::Region}.amazonaws.com/prod
+  ApiKeyId:
+    Value: !Ref ResumeApiApiKey
+  TableName:
+    Value: !Ref ResumeTable
