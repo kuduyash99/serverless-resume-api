@@ -1,9 +1,9 @@
 {
   "profile": {
-    "name": "Yash Kudu",
+    "name": "Your Name",
     "title": "Cloud Developer",
-    "email": "kuduyash99@gmail.com",
-    "location": "Virar, Maharashtra, India",
+    "email": "your.email@example.com",
+    "location": "City, State, Country",
     "summary": "Computer science student focused on cloud-native development, building serverless applications and automating infrastructure on AWS."
   },
   "experience": [
